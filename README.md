@@ -57,3 +57,7 @@ Depois, cada atualização é só:
 ```bash
 deploy/deploy.sh
 ```
+
+## Dependências
+
+O telão desenha o QR code com o [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 (MIT, Kazuhiko Arase), copiado em `public/vendor/` para o sorteador não depender de CDN na rede do evento. As fontes vêm do Google Fonts; sem elas, a página usa as fontes do sistema.
