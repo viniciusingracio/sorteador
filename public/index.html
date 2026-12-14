@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteio do Evento</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="inscricao">
+<canvas id="confete" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="titulo">Sorteio</h1>
+      <div id="premio" hidden></div>
+    </div>
+    <span class="pill" id="status" data-s="">Conectando…</span>
+  </header>
+  <div id="aviso" role="status" hidden></div>
+  <main>
+    <section class="card" aria-labelledby="h-insc">
+      <h2 id="h-insc" style="font-size:1.25rem">Entre no sorteio</h2>
+      <form id="form" class="row">
+        <label for="nome" class="label" style="flex-basis:100%">Seu nome</label>
+        <input type="text" id="nome" maxlength="40" autocomplete="name" placeholder="Como devemos te chamar no telão" required>
+        <button class="primary" id="entrar" type="submit">Entrar no sorteio</button>
+      </form>
+      <div id="dentro" hidden>
+        <p style="margin:0">Você está no sorteio como <strong id="meu-nome"></strong>. Bilhete <span id="meu-cod" style="font-family:var(--mono)"></span>.</p>
+        <div class="row" style="margin-top:10px"><button id="sair" type="button">Sair do sorteio</button></div>
+      </div>
+      <p id="insc-msg" style="margin:0" hidden></p>
+      <small>Seu nome aparece no telão do evento.</small>
+    </section>
+    <section id="palco" data-state="idle" aria-live="polite">
+      <div class="corpo">
+        <span class="label" id="rotulo-palco">Próximo sorteio</span>
+        <div id="nome-palco">Carregando…</div>
+        <div id="sub-palco"></div>
+      </div>
+      <div class="canhoto"><span id="cod-palco">Nº —</span></div>
+    </section>
+    <section class="card" id="ganhadores-card" hidden>
+      <span class="label">Ganhadores</span>
+      <ol id="ganhadores"></ol>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

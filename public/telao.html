@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telão do Sorteio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="telao">
+<canvas id="confete" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="titulo">Sorteio</h1>
+      <div id="premio" hidden></div>
+    </div>
+    <span class="pill" id="status" data-s="">Conectando…</span>
+  </header>
+  <div id="aviso" role="status" hidden></div>
+
+  <section class="card" id="porta" hidden>
+    <h2 style="font-size:1.25rem">Área do organizador</h2>
+    <form id="form-chave" class="row">
+      <label for="chave" class="label" style="flex-basis:100%">Chave do organizador</label>
+      <input type="password" id="chave" autocomplete="off" required>
+      <button class="primary" type="submit">Abrir o telão</button>
+    </form>
+  </section>
+
+  <main id="painel" hidden>
+    <div class="col">
+      <section id="palco" data-state="idle" aria-live="polite">
+        <div class="corpo">
+          <span class="label" id="rotulo-palco">Próximo sorteio</span>
+          <div id="nome-palco">Carregando…</div>
+          <div id="sub-palco"></div>
+        </div>
+        <div class="canhoto"><span id="cod-palco">Nº —</span></div>
+      </section>
+
+      <section class="card" id="host" aria-label="Controles do organizador">
+        <div class="row">
+          <button class="primary" id="sortear" type="button" style="font-size:1.15rem;padding:.8rem 1.6rem" disabled>Sortear</button>
+          <button id="abre-fecha" type="button" disabled>Encerrar inscrições</button>
+          <small id="elegiveis"></small>
+        </div>
+        <form id="form-manual" class="row">
+          <label for="manual" class="label" style="flex-basis:100%">Adicionar nome manualmente</label>
+          <input type="text" id="manual" maxlength="40" placeholder="Para quem está sem celular">
+          <button type="submit">Adicionar</button>
+        </form>
+        <details>
+          <summary>Configurar sorteio</summary>
+          <form id="form-config" class="campos">
+            <label class="label" for="cfg-titulo">Nome do evento</label>
+            <input type="text" id="cfg-titulo" maxlength="60">
+            <label class="label" for="cfg-premio">Prêmio</label>
+            <input type="text" id="cfg-premio" maxlength="80" placeholder="Ex.: 1 ingresso para a próxima edição">
+            <label class="check"><input type="checkbox" id="cfg-repete"> Quem já ganhou pode ganhar de novo</label>
+            <div class="row"><button type="submit">Salvar</button></div>
+          </form>
+          <div class="row" style="margin-top:14px">
+            <button id="limpa-ganhadores" type="button">Zerar ganhadores</button>
+            <button id="limpa-tudo" type="button">Apagar todos os inscritos</button>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" id="qr-card">
+        <span class="label">Aponte a câmera para participar</span>
+        <canvas id="qr" width="520" height="520" hidden></canvas>
+        <div id="qr-url"></div>
+      </section>
+      <section class="card">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <span class="label">Inscritos</span><span id="total">0</span>
+        </div>
+        <ul class="lista" id="lista"></ul>
+        <small id="lista-vazia">Ninguém se inscreveu ainda.</small>
+      </section>
+      <section class="card" id="ganhadores-card" hidden>
+        <span class="label">Ganhadores</span>
+        <ol id="ganhadores"></ol>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
